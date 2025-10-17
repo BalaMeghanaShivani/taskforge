@@ -19,10 +19,20 @@ export interface Message {
   type: 'action' | 'thinking' | 'complete';
 }
 
+export interface CodeFile {
+  id: string;
+  name: string;
+  language: string;
+  content: string;
+  agent: string;
+  timestamp: Date;
+}
+
 export interface ProjectState {
   isRunning: boolean;
   currentAgentIndex: number;
   progress: number;
   messages: Message[];
   userInput: string;
+  codeFiles: CodeFile[];
 }
