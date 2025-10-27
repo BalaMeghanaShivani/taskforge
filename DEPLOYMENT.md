@@ -99,7 +99,7 @@ NEXT_PUBLIC_WS_URL=ws://localhost:8000
 2. **Environment Variables**
    ```
    OPENAI_API_KEY=your_openai_api_key
-   MONGODB_URL=mongodb+srv://username:password@cluster.mongodb.net/taskforge
+   MONGODB_URL=mongodb+srv://your-username:your-password@your-cluster.mongodb.net/taskforge
    CHROMA_PERSIST_DIRECTORY=./chroma_db
    PORT=10000
    ```
@@ -149,7 +149,7 @@ docker push your-registry/taskforge-frontend
 2. **Create Cluster**: Choose free tier (M0)
 3. **Get Connection String**: 
    ```
-   mongodb+srv://username:password@cluster.mongodb.net/taskforge
+   mongodb+srv://your-username:your-password@your-cluster.mongodb.net/taskforge
    ```
 4. **Update Environment**: Use connection string in your deployment
 
@@ -200,7 +200,7 @@ NEXT_PUBLIC_WS_URL=wss://your-backend-url.com  # Note: wss:// for production
 #### MongoDB Connection Error
 ```bash
 # Verify connection string format
-mongodb+srv://username:password@cluster.mongodb.net/database
+mongodb+srv://your-username:your-password@your-cluster.mongodb.net/database
 
 # Check network access in MongoDB Atlas
 # Add your IP address to whitelist
