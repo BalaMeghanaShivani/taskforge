@@ -1,79 +1,283 @@
-# TaskForge - AI Team of Specialists Collaboration Simulator
+# TaskForge AI Platform
 
-A React application that simulates an AI team of specialists collaborating on projects in real-time. Watch as 4 distinct AI agents work together to build your ideas!
+A modern, production-grade multi-agent AI collaboration platform that demonstrates advanced GenAI engineering capabilities. TaskForge orchestrates autonomous AI agents (Project Manager, Researcher, Coder, Reviewer) to solve complex development tasks through real-time collaboration.
 
-## 🚀 Features
+## 🏗️ Architecture Overview
 
-### AI Team of Specialists
-- **Project Manager** (Purple, 📋) - Plans and coordinates the project
-- **Researcher** (Blue, 🔍) - Gathers requirements and best practices  
-- **Coder** (Green, 💻) - Implements the solution
-- **Reviewer** (Orange, ✓) - Quality checks and validation
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        TaskForge AI Platform                    │
+├─────────────────────────────────────────────────────────────────┤
+│  Frontend (Next.js 14)          │  Backend (FastAPI)            │
+│  ┌─────────────────────────────┐ │  ┌─────────────────────────────┐ │
+│  │ • App Router + TypeScript   │ │  │ • Agent Orchestration      │ │
+│  │ • shadcn/ui + Tailwind CSS  │ │  │ • WebSocket Streaming      │ │
+│  │ • Framer Motion Animations  │ │  │ • OpenAI GPT-4 Integration │ │
+│  │ • Real-time Agent Timeline  │ │  │ • MongoDB + Chroma DB       │ │
+│  │ • Analytics Dashboard       │ │  │ • Multi-agent Workflow     │ │
+│  └─────────────────────────────┘ │  └─────────────────────────────┘ │
+├─────────────────────────────────────────────────────────────────┤
+│                    AI Agent Collaboration                       │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ │
+│  │ Project     │ │ Researcher  │ │ Coder       │ │ Reviewer    │ │
+│  │ Manager     │ │             │ │             │ │             │ │
+│  │ 📋          │ │ 🔍          │ │ 💻          │ │ ✓           │ │
+│  │             │ │             │ │             │ │             │ │
+│  │ • Plans     │ │ • Researches│ │ • Generates │ │ • Reviews    │ │
+│  │ • Analyzes  │ │ • Gathers   │ │ • Implements│ │ • Optimizes  │ │
+│  │ • Coordinates│ │ • Searches │ │ • Tests     │ │ • Validates │ │
+│  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘ │
+└─────────────────────────────────────────────────────────────────┘
+```
 
-### Core Functionality
-- **Real-time Collaboration**: Watch agents communicate and work together
-- **Sequential Workflow**: PM → Researcher → Coder → Reviewer
-- **Visual Communication Feed**: Color-coded messages with timestamps
-- **Progress Tracking**: Real-time progress bar and status updates
-- **Interactive UI**: Describe your project and watch the AI team work
+## 🚀 Key Features
 
-### Design Features
-- **Modern Dark Theme**: Purple/slate gradient background
-- **Glassmorphism Effects**: Translucent cards with backdrop blur
-- **Smooth Animations**: Agent activations, message appearances, progress updates
-- **Responsive Layout**: Works on desktop and mobile devices
-- **Professional Aesthetic**: Futuristic, engaging interface
+### Multi-Agent Collaboration
+- **Project Manager**: Analyzes requirements, creates project plans, and coordinates workflow
+- **Researcher**: Gathers context, researches best practices, and identifies technologies
+- **Coder**: Generates clean, production-ready code with proper documentation
+- **Reviewer**: Evaluates solutions, suggests improvements, and validates quality
+
+### Real-Time Communication
+- WebSocket-based streaming for live agent communication
+- Interactive timeline showing agent "thinking" states and progress
+- Real-time progress tracking and status updates
+
+### Modern Tech Stack
+- **Frontend**: Next.js 14 with App Router, TypeScript, shadcn/ui, Tailwind CSS
+- **Backend**: FastAPI with Python 3.11+, WebSocket support, async/await
+- **AI Integration**: OpenAI GPT-4 API with structured prompts and context
+- **Database**: MongoDB Atlas for persistence, Chroma DB for vector embeddings
+- **Deployment**: Docker containers with GitHub Actions CI/CD
+
+### Analytics & Insights
+- Performance metrics for each agent
+- Quality scores and deployment readiness
+- Technology usage tracking
+- Historical run analysis with Recharts visualizations
 
 ## 🛠️ Technology Stack
 
-- **React 18** with TypeScript
-- **Tailwind CSS** for styling
-- **Lucide React** for icons
-- **Custom animations** and transitions
+### Frontend
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS + shadcn/ui components
+- **Animations**: Framer Motion
+- **Charts**: Recharts
+- **Icons**: Lucide React
 
-## 🎯 How to Use
+### Backend
+- **Framework**: FastAPI (Python 3.11+)
+- **AI Integration**: OpenAI GPT-4 API
+- **Database**: MongoDB Atlas + Chroma DB
+- **WebSocket**: FastAPI WebSocket support
+- **Orchestration**: Custom agent workflow engine
 
-1. **Describe Your Project**: Enter what you want to build in the text area
-2. **Start the AI Team**: Click "Start Project" to begin the simulation
-3. **Watch the Magic**: Observe as each AI agent performs their specialized tasks
-4. **Track Progress**: Monitor the progress bar and communication feed
-5. **Clear & Repeat**: Use "Clear" to start a new project
+### Infrastructure
+- **Containerization**: Docker + Docker Compose
+- **CI/CD**: GitHub Actions
+- **Deployment**: Vercel (Frontend) + Render/Railway (Backend)
 
-## 🎨 Agent Workflow
+## 📦 Installation & Setup
 
-Each agent performs 4-5 realistic actions relevant to their role:
+### Prerequisites
+- Node.js 18+ and npm
+- Python 3.11+
+- MongoDB (local or Atlas)
+- OpenAI API key
 
-- **Project Manager**: Analyzes requirements, creates timeline, defines deliverables
-- **Researcher**: Researches best practices, analyzes similar projects, gathers requirements
-- **Coder**: Sets up environment, implements features, writes clean code
-- **Reviewer**: Reviews code quality, tests functionality, performs final validation
+### Quick Start
 
-## 🚀 Getting Started
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/taskforge.git
+   cd taskforge
+   ```
 
-```bash
-# Install dependencies
-npm install
+2. **Backend Setup**
+   ```bash
+   cd backend
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   pip install -r requirements.txt
+   cp env.example .env
+   # Edit .env with your API keys
+   ```
 
-# Start development server
-npm start
+3. **Frontend Setup**
+   ```bash
+   cd frontend
+   npm install
+   cp env.local.example .env.local
+   # Edit .env.local with your configuration
+   ```
 
-# Build for production
-npm run build
+4. **Environment Configuration**
+   
+   **Backend (.env)**:
+   ```env
+   OPENAI_API_KEY=your_openai_api_key_here
+   MONGODB_URL=mongodb://localhost:27017/taskforge
+   CHROMA_PERSIST_DIRECTORY=./chroma_db
+   PORT=8000
+   ```
+
+   **Frontend (.env.local)**:
+   ```env
+   BACKEND_URL=http://localhost:8000
+   NEXT_PUBLIC_APP_URL=http://localhost:3000
+   NEXT_PUBLIC_WS_URL=ws://localhost:8000
+   ```
+
+5. **Run with Docker Compose**
+   ```bash
+   docker-compose up --build
+   ```
+
+   Or run individually:
+   ```bash
+   # Terminal 1 - Backend
+   cd backend && uvicorn main:app --reload
+
+   # Terminal 2 - Frontend
+   cd frontend && npm run dev
+   ```
+
+6. **Access the application**
+   - Frontend: http://localhost:3000
+   - Backend API: http://localhost:8000
+   - API Docs: http://localhost:8000/docs
+
+## 🤖 Agent Workflow
+
+### Sequential Execution
+1. **Project Manager** analyzes the user request and creates a structured project plan
+2. **Researcher** gathers context, researches best practices, and identifies technologies
+3. **Coder** generates clean, production-ready code based on requirements
+4. **Reviewer** evaluates the solution, suggests improvements, and validates quality
+
+### Message Flow
+```json
+{
+  "agent": "Project Manager",
+  "input": "Build a web scraper for news articles",
+  "output": "Project plan with 5 deliverables and timeline",
+  "timestamp": "2024-01-15T10:30:00Z",
+  "metadata": {
+    "subtasks": ["Setup environment", "Implement scraper", "Add sentiment analysis"],
+    "timeline": "2-3 days",
+    "deliverables": ["Working scraper", "Documentation", "Tests"]
+  }
+}
 ```
 
-## 📱 User Experience
+## 📊 Analytics Dashboard
 
-- **Intuitive Interface**: Self-explanatory design with clear visual hierarchy
-- **Engaging Animations**: Satisfying to watch agents collaborate
-- **Real-time Feedback**: See exactly what each agent is thinking and doing
-- **Professional Feel**: High-quality animations and smooth transitions
+The analytics dashboard provides insights into:
+- **Agent Performance**: Message counts, success rates, response times
+- **Quality Metrics**: Code quality scores, deployment readiness
+- **Technology Usage**: Most used frameworks and tools
+- **Trends**: Performance over time, success rates
 
-## 🎭 Simulation Details
+## 🔧 API Endpoints
 
-- **No External APIs**: All simulation happens in the frontend
-- **Realistic Delays**: Agents "think" and "work" with appropriate timing
-- **Sequential Execution**: Agents work one at a time in logical order
-- **Visual Indicators**: Active agent highlighting, progress animations
-- **Message Types**: Thinking, action, and completion messages
+### Task Runs
+- `POST /api/runs/start` - Start a new task run
+- `GET /api/runs` - Get task run history
+- `GET /api/runs/{run_id}` - Get specific task run
 
-Perfect for demonstrating AI collaboration concepts, project management workflows, or simply enjoying the satisfying experience of watching AI agents work together!
+### Analytics
+- `GET /api/analytics/overview` - Overall analytics
+- `GET /api/analytics/performance` - Agent performance metrics
+- `GET /api/analytics/trends` - Performance trends
+
+### WebSocket
+- `WS /ws/{run_id}` - Real-time agent communication
+
+## 🚀 Deployment
+
+### Production Deployment
+
+1. **Frontend (Vercel)**
+   ```bash
+   cd frontend
+   vercel --prod
+   ```
+
+2. **Backend (Render/Railway)**
+   - Connect your GitHub repository
+   - Set environment variables
+   - Deploy with Dockerfile
+
+3. **Database**
+   - MongoDB Atlas for production
+   - Configure connection strings
+
+### Environment Variables
+Set these in your deployment platform:
+- `OPENAI_API_KEY`
+- `MONGODB_URL`
+- `CHROMA_PERSIST_DIRECTORY`
+- `FRONTEND_URL`
+
+## 🧪 Testing
+
+### Backend Tests
+```bash
+cd backend
+python -m pytest tests/ -v
+```
+
+### Frontend Tests
+```bash
+cd frontend
+npm test
+```
+
+### Integration Tests
+```bash
+docker-compose -f docker-compose.test.yml up --build
+```
+
+## 📈 Performance Considerations
+
+- **Agent Response Time**: Optimized prompts and context management
+- **WebSocket Efficiency**: Minimal message overhead
+- **Database Indexing**: Optimized MongoDB queries
+- **Caching**: Chroma DB for vector similarity search
+- **Scalability**: Horizontal scaling with load balancers
+
+## 🔒 Security
+
+- **API Keys**: Environment variable management
+- **CORS**: Configured for production domains
+- **Input Validation**: Pydantic models for data validation
+- **Rate Limiting**: Implemented for API endpoints
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- OpenAI for GPT-4 API
+- Next.js team for the amazing framework
+- FastAPI for the high-performance backend
+- shadcn/ui for beautiful components
+- MongoDB and Chroma for data persistence
+
+## 📞 Support
+
+For support, email support@taskforge.ai or join our Discord community.
+
+---
+
+**TaskForge AI Platform** - Where AI agents collaborate to build the future of development.
